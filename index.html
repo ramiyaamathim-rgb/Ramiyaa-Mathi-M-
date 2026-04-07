@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ramiyaa Mathi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #fdf8f3;
+  --surface:   #f5ede0;
+  --surface2:  #ede0cc;
+  --ink:       #1e1810;
+  --ink-mid:   #4a3f33;
+  --ink-muted: #9c8c7c;
+  --rule:      #e0d0bc;
+  --accent:    #b5673a;
+  --accent-lt: #f0dece;
+  --green-lt:  #e6efe6;
+  --green:     #3a6b3a;
+  --blue-lt:   #e4ecf5;
+  --blue:      #2d5580;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans:  'Outfit', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 2.2rem;
+}
+
+/* ─── HERO ─── */
+#hero {
+  padding: 6.5rem 0 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -80px;
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, #f0dece 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-inner { position: relative; z-index: 1; }
+
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+.hero-name em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-tagline {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink-mid);
+  max-width: 500px;
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hero-tag {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  color: var(--ink-mid);
+  border: 1px solid var(--rule);
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.55);
+}
+
+/* ─── DIVIDER ─── */
+.rule-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rule) 20%, var(--rule) 80%, transparent);
+}
+
+/* ─── SECTIONS ─── */
+section { padding: 4.5rem 0; }
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2.4rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 20px; height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ─── ABOUT ─── */
+.about-block {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 2.2rem 2.4rem;
+  border: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-block::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; right: -40px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: var(--accent-lt);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.about-block p {
+  font-size: 1rem;
+  color: var(--ink-mid);
+  line-height: 1.82;
+  position: relative; z-index: 1;
+}
+
+.about-block strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ─── SKILLS ─── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+@media (max-width: 620px) {
+  .skills-grid { grid-template-columns: 1fr; }
+}
+
+.skill-card {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 1.4rem 1.5rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.skill-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 20px rgba(181,103,58,0.09);
+}
+
+.skill-card-icon {
+  font-size: 18px;
+  color: var(--accent);
+  margin-bottom: 0.7rem;
+  display: block;
+}
+
+.skill-card h3 {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.skill-list li {
+  font-size: 13px;
+  color: var(--ink-mid);
+  padding-left: 0.85rem;
+  position: relative;
+}
+
+.skill-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.56em;
+  width: 3px; height: 3px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* ─── PROJECTS ─── */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.project-card {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.project-card:hover {
+  box-shadow: 0 6px 30px rgba(181,103,58,0.1);
+  border-color: var(--surface2);
+}
+
+.project-top {
+  padding: 1.6rem 1.8rem 1.2rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.project-title {
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 0.3rem;
+}
+
+.project-context {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.project-badge {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 4px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.badge-strategy  { background: var(--accent-lt); color: #8a3e1f; }
+.badge-marketing { background: var(--blue-lt);   color: var(--blue); }
+.badge-analytics { background: var(--green-lt);  color: var(--green); }
+.badge-pricing   { background: #ede8f5;           color: #4e3580; }
+.badge-gtm       { background: #fdf0e0;           color: #a05a10; }
+
+.project-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 560px) {
+  .project-body { grid-template-columns: 1fr; }
+}
+
+.project-field {
+  padding: 1.1rem 1.8rem;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-field:nth-child(2n) { border-right: none; }
+.project-field:nth-last-child(-n+2) { border-bottom: none; }
+
+@media (max-width: 560px) {
+  .project-field { border-right: none !important; }
+  .project-field:last-child { border-bottom: none !important; }
+  .project-field:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .project-field:last-child { border-bottom: none; }
+}
+
+.project-field-label {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.28rem;
+}
+
+.project-field-value {
+  font-size: 13.5px;
+  color: var(--ink-mid);
+  line-height: 1.6;
+}
+
+.project-field.outcome { background: #fffaf6; }
+.project-field.outcome .project-field-label { color: var(--accent); }
+.project-field.outcome .project-field-value  { color: var(--ink); font-weight: 400; }
+
+/* ─── CERTIFICATIONS ─── */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.cert-card {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cert-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 3px 14px rgba(181,103,58,0.08);
+}
+
+.cert-dot {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.cert-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.38;
+  margin-bottom: 0.18rem;
+}
+
+.cert-issuer {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.cert-status {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  color: var(--blue);
+  background: var(--blue-lt);
+  padding: 2px 7px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-top: 0.3rem;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 3rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+footer p {
+  font-size: 12px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--ink-mid);
+  text-decoration: none;
+  background: white;
+  transition: all 0.2s;
+}
+
+footer a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 2px 14px rgba(181,103,58,0.15);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade { animation: fadeUp 0.7s ease both; }
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.2s; }
+.d3 { animation-delay: 0.35s; }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<div class="container">
+  <section id="hero">
+    <div class="hero-inner">
+      <h1 class="hero-name fade d1">
+        Ramiyaa<br><em>Mathi Manivannan</em>
+      </h1>
+      <p class="hero-tagline fade d2">
+        MBA candidate in Marketing &amp; Strategy. I turn consumer behavior, market gaps, and messy data into decisions that are actually defensible.
+      </p>
+      <div class="hero-tags fade d3">
+        <span class="hero-tag">Marketing Strategy</span>
+        <span class="hero-tag">Consumer Research</span>
+        <span class="hero-tag">Pricing &amp; GTM</span>
+        <span class="hero-tag">Analytics</span>
+        <span class="hero-tag">Startup-ready</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="rule-line"></div>
+
+<!-- ─── ABOUT ─── -->
+<div class="container">
+  <section id="about">
+    <p class="section-label">About Me</p>
+    <div class="about-block">
+      <p>
+        I sit at the intersection of <strong>marketing, strategy, and analytics</strong> — which means I question assumptions before building frameworks, and I build frameworks before making recommendations. My background spans biochemistry and an MBA, a combination that trained me to look for the mechanism behind the behavior, not just the behavior itself. I'm drawn to <strong>early-stage, ambiguous problems</strong> — pricing gaps, untapped segments, conversion leaks, retention puzzles — where the answer isn't obvious and the method has to be earned. I work best in environments where thinking and doing are the same job.
+      </p>
+    </div>
+  </section>
+</div>
+
+<div class="rule-line"></div>
+
+<!-- ─── SKILLS ─── -->
+<div class="container">
+  <section id="skills">
+    <p class="section-label">Skills</p>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <span class="skill-card-icon">◈</span>
+        <h3>Strategy &amp; Marketing</h3>
+        <ul class="skill-list">
+          <li>Pricing strategy &amp; positioning</li>
+          <li>Go-to-market planning</li>
+          <li>Market segmentation</li>
+          <li>Competitive analysis</li>
+          <li>Consumer behavior</li>
+          <li>Brand strategy</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-card-icon">◉</span>
+        <h3>Analytics &amp; Tools</h3>
+        <ul class="skill-list">
+          <li>R — statistical modelling</li>
+          <li>SQL</li>
+          <li>Tableau dashboards</li>
+          <li>Advanced Excel</li>
+          <li>Google Analytics</li>
+          <li>Conjoint analysis</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-card-icon">◎</span>
+        <h3>Research Methods</h3>
+        <ul class="skill-list">
+          <li>Survey design (200+ respondents)</li>
+          <li>In-depth interviews (IDIs)</li>
+          <li>Focus group discussions</li>
+          <li>Customer journey mapping</li>
+          <li>Segmentation &amp; clustering</li>
+          <li>Hypothesis testing</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<div class="rule-line"></div>
+
+<!-- ─── PROJECTS ─── -->
+<div class="container">
+  <section id="projects">
+    <p class="section-label">Featured Projects</p>
+    <div class="projects-list">
+
+      <!-- 1 -->
+      <div class="project-card">
+        <div class="project-top">
+          <div>
+            <p class="project-title">Consumer Retention Strategy — Nykaa Beauty</p>
+            <p class="project-context">Beauty retail · high-switching-cost market</p>
+          </div>
+          <span class="project-badge badge-strategy">Strategy · Research</span>
+        </div>
+        <div class="project-body">
+          <div class="project-field">
+            <p class="project-field-label">Problem</p>
+            <p class="project-field-value">Retention eroding despite heavy promotional spend — root cause unknown.</p>
+          </div>
+          <div class="project-field">
+            <p class="project-field-label">Approach</p>
+            <p class="project-field-value">Led primary research across 200+ respondents; mapped full customer journeys by segment to locate where experience broke down.</p>
+          </div>
+          <div class="project-field">
+            <p class="project-field-label">Key Insight</p>
+            <p class="project-field-value">Churn was driven by experience inconsistency, not price. Discounting was solving the wrong problem entirely.</p>
+          </div>
+          <div class="project-field outcome">
+            <p class="project-field-label">Outcome</p>
+            <p class="project-field-value">Experience-led retention framework deprioritizing discounting in favour of personalization — targeting improvement at the top 2 friction touchpoints.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="project-card">
+        <div class="project-top">
+          <div>
+            <p class="project-title">Pricing &amp; Positioning — LUX Fine Fragrance</p>
+            <p class="project-context">FMCG · new SKU launch in fragrance category</p>
+          </div>
+          <span class="project-badge badge-pricing">Pricing · GTM</span>
+        </div>
+        <div class="project-body">
+          <div class="project-field">
+            <p class="project-field-label">Problem</p>
+            <p class="project-field-value">No clear price point for a new SKU in a market split between mass and premium players with no obvious gap.</p>
+          </div>
+          <div class="project-field">
+            <p class="project-field-label">Approach</p>
+            <p class="project-field-value">Built a bottom-up cost model (Rs. 590–645 COGS), benchmarked 8+ competitors, and ran conjoint-style analysis to identify whitespace.</p>
+          </div>
+          <div class="project-field">
+            <p class="project-field-label">Key Insight</p>
+            <p class="project-field-value">Rs. 749 sat in an uncontested mass-premium gap — accessible enough to scale, premium enough to signal quality.</p>
+          </div>
+          <div class="project-field outcome">
+            <p class="project-field-label">Outcome</p>
+            <p class="project-field-value">Launch strategy targeting 15–20% gross margin improvement over existing LUX deodorant portfolio, with positioning validated through structured analysis.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="project-card">
+        <div class="project-top">
+          <div>
+            <p class="project-title">Go-to-Market Strategy — AR Jewellery App</p>
+            <p class="project-context">D2C · digital-physical commerce · high-consideration purchase</p>
+          </div>
+          <span class="project-badge badge-gtm">GTM · Consumer Trust</span>
+        </div>
+        <div class="project-body">
+          <div class="project-field">
+            <p class="project-field-label">Problem</p>
+            <p class="project-field-value">Low digital-to-purchase conversion despite app traction — users browsing, not buying.</p>
+          </div>
+          <div class="project-field">
+            <p class="project-field-label">Approach</p>
+            <p class="project-field-value">Conducted 10 IDIs and 2 FGDs to surface digital trust deficit and multi-store fatigue as the core blockers.</p>
+          </div>
+          <div class="project-field">
+            <p class="project-field-label">Key Insight</p>
+            <p class="project-field-value">Users needed digital discovery but offline validation before committing. The gap wasn't the product — it was the journey design.</p>
+          </div>
+          <div class="project-field outcome">
+            <p class="project-field-label">Outcome</p>
+            <p class="project-field-value">Phygital rollout model (online browse → offline validate) projected 25–30% conversion improvement by closing the discovery-to-confidence gap.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="project-card">
+        <div class="project-top">
+          <div>
+            <p class="project-title">Product Launch &amp; Margin Analysis — CC Electric Pan</p>
+            <p class="project-context">Consumer durables · urban compact-household segment</p>
+          </div>
+          <span class="project-badge badge-marketing">Marketing · Analytics</span>
+        </div>
+        <div class="project-body">
+          <div class="project-field">
+            <p class="project-field-label">Problem</p>
+            <p class="project-field-value">Launching a Rs. 1,299 product with no read on demand sensitivity, pricing floor, or optimal channel mix.</p>
+          </div>
+          <div class="project-field">
+            <p class="project-field-label">Approach</p>
+            <p class="project-field-value">Modelled 3 demand scenarios and ran margin sensitivity analysis to define a defensible pricing floor and evaluate channel trade-offs.</p>
+          </div>
+          <div class="project-field">
+            <p class="project-field-label">Key Insight</p>
+            <p class="project-field-value">The optimal channel mix shifted depending on which demand scenario materialised — the analysis gave a decision tree, not just a single answer.</p>
+          </div>
+          <div class="project-field outcome">
+            <p class="project-field-label">Outcome</p>
+            <p class="project-field-value">Scenario-based launch framework with margin guardrails and channel recommendations tailored to each demand condition.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="project-card">
+        <div class="project-top">
+          <div>
+            <p class="project-title">ESG &amp; Financial Performance Analysis</p>
+            <p class="project-context">Investment screening · 50-company dataset · R</p>
+          </div>
+          <span class="project-badge badge-analytics">Analytics · R</span>
+        </div>
+        <div class="project-body">
+          <div class="project-field">
+            <p class="project-field-label">Problem</p>
+            <p class="project-field-value">ESG investing lacks a clear analytical link between non-financial scores and actual financial returns.</p>
+          </div>
+          <div class="project-field">
+            <p class="project-field-label">Approach</p>
+            <p class="project-field-value">Quantified the relationship between ESG score dimensions and ROA across 50 companies using regression analysis in R.</p>
+          </div>
+          <div class="project-field">
+            <p class="project-field-label">Key Insight</p>
+            <p class="project-field-value">Only 3 of the ESG dimensions showed statistically significant correlation with ROA (p &lt; 0.05) — the null results were as informative as the positives.</p>
+          </div>
+          <div class="project-field outcome">
+            <p class="project-field-label">Outcome</p>
+            <p class="project-field-value">Built an investment screening framework that replaces broad ESG scoring with 3 financially-validated signals — evidence-based, not values-based.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<div class="rule-line"></div>
+
+<!-- ─── CERTIFICATIONS ─── -->
+<div class="container">
+  <section id="certifications">
+    <p class="section-label">Certifications</p>
+    <div class="certs-grid">
+
+      <div class="cert-card">
+        <div class="cert-dot">✦</div>
+        <div>
+          <p class="cert-name">Google Data Analytics Professional Certificate</p>
+          <p class="cert-issuer">Google</p>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot">✦</div>
+        <div>
+          <p class="cert-name">Google Project Management Professional Certificate</p>
+          <p class="cert-issuer">Google</p>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot">✦</div>
+        <div>
+          <p class="cert-name">Google AI Essentials</p>
+          <p class="cert-issuer">Google</p>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot">◎</div>
+        <div>
+          <p class="cert-name">Google Advanced Data Analytics</p>
+          <p class="cert-issuer">Google</p>
+          <span class="cert-status">In Progress</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<div class="container">
+  <footer>
+    <p>Let's connect</p>
+    <a href="https://linkedin.com/in/ramiyaa-mathi-manivannan" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+        <rect x="2" y="9" width="4" height="12"/>
+        <circle cx="4" cy="4" r="2"/>
+      </svg>
+    </a>
+  </footer>
+</div>
+
+</body>
+</html>
